@@ -1,0 +1,11 @@
+# Core numerical operations
+numpy>=1.24.0
+
+# Used solely for generating toy datasets (make_moons)
+scikit-learn>=1.3.0
+
+# Visualizing our decision boundaries and loss curves
+matplotlib>=3.7.0
+
+# Unit testing
+pytest>=7.4.0
