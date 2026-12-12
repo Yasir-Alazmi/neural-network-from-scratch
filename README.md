@@ -3,7 +3,6 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![NumPy](https://img.shields.io/badge/NumPy-1.24%2B-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![CI](https://github.com/Yasir-Alazmi/neural-network-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Yasir-Alazmi/neural-network-from-scratch/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-4%20passed-brightgreen)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A mini Deep Learning framework built entirely from scratch using only **Python & NumPy** — no PyTorch, no TensorFlow, no autograd shortcuts.
@@ -30,7 +29,7 @@ This project implements the foundational mathematics of deep learning from first
 $$\mathcal{L}(y, \hat{y}) = -\frac{1}{N} \sum_{i=1}^N \Big(y_i \log(\hat{y}_i + \epsilon) + (1 - y_i)\log(1 - \hat{y}_i + \epsilon)\Big)$$
 
 ### 4. Numerical Gradient Checking (The Calculus Proof)
-To mathematically prove that our analytical derivatives have zero implementation bugs, we verify every layer using the finite-difference approximation:
+To check that the analytical derivatives are correct, we verify every layer using the finite-difference approximation:
 $$f'(x) \approx \frac{f(x + h) - f(x - h)}{2h}, \quad \text{with } h = 10^{-5}$$
 The relative error between numerical and analytical gradients is verified to be under $10^{-7}$ in automated unit tests (`tests/test_math.py`).
 
@@ -82,7 +81,7 @@ python run_demo.py
 When running `python run_demo.py`, the network trains on the non-linear "Moons" dataset for 1,500 epochs:
 1. `results/before_training.png` — Random decision boundary at initialization.
 2. `results/after_training.png` — Learned non-linear decision boundary smoothly separating both classes.
-3. `results/loss_curve.png` — Monotonically decreasing loss curve proving stable gradient descent convergence.
+3. `results/loss_curve.png` — Training loss over epochs.
 
 ---
 
