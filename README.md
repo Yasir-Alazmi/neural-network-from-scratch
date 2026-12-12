@@ -28,10 +28,10 @@ This project implements the foundational mathematics of deep learning from first
 ### 3. Binary Cross-Entropy Loss
 $$\mathcal{L}(y, \hat{y}) = -\frac{1}{N} \sum_{i=1}^N \Big(y_i \log(\hat{y}_i + \epsilon) + (1 - y_i)\log(1 - \hat{y}_i + \epsilon)\Big)$$
 
-### 4. Numerical Gradient Checking (The Calculus Proof)
-To check that the analytical derivatives are correct, we verify every layer using the finite-difference approximation:
+### 4. Numerical Gradient Checking
+A unit test checks the dense layer's backward pass by comparing its analytical weight gradients with the finite-difference approximation:
 $$f'(x) \approx \frac{f(x + h) - f(x - h)}{2h}, \quad \text{with } h = 10^{-5}$$
-The relative error between numerical and analytical gradients is verified to be under $10^{-7}$ in automated unit tests (`tests/test_math.py`).
+The test (`tests/test_math.py`) requires the two to agree within an absolute tolerance of $10^{-4}$. ReLU and Sigmoid are checked against hand-computed values, and the loss against its expected size and gradient sign.
 
 ---
 
@@ -78,10 +78,15 @@ python run_demo.py
 
 ## 📊 Visual Results
 
-When running `python run_demo.py`, the network trains on the non-linear "Moons" dataset for 1,500 epochs:
-1. `results/before_training.png` — Random decision boundary at initialization.
-2. `results/after_training.png` — Learned non-linear decision boundary smoothly separating both classes.
-3. `results/loss_curve.png` — Training loss over epochs.
+`python run_demo.py` trains a 2 → 16 → 16 → 1 network on 300 points of the non-linear "Moons" dataset for 1,500 epochs. The plots below come from one run. The weights are not seeded, so the numbers change slightly between runs.
+
+| Before training | After training |
+|---|---|
+| ![Random decision boundary at initialization](results/before_training.png) | ![Learned non-linear decision boundary](results/after_training.png) |
+
+![Training loss over 1,500 epochs](results/loss_curve.png)
+
+In this run the loss fell from 0.73 to 0.07 and training accuracy rose from 52% to 98%. These are training-set numbers: the demo has no held-out test set.
 
 ---
 

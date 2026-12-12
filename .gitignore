@@ -11,6 +11,10 @@ env/
 
 # ── Outputs ─────────────────────────────────────────────────────────────────────
 results/*.png
+# Keep the three demo plots shown in the README
+!results/before_training.png
+!results/after_training.png
+!results/loss_curve.png
 
 # ── Test & coverage ──────────────────────────────────────────────────────────────
 .pytest_cache/
