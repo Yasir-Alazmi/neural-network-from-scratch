@@ -28,10 +28,10 @@ This project implements the foundational mathematics of deep learning from first
 ### 3. Binary Cross-Entropy Loss
 $$\mathcal{L}(y, \hat{y}) = -\frac{1}{N} \sum_{i=1}^N \Big(y_i \log(\hat{y}_i + \epsilon) + (1 - y_i)\log(1 - \hat{y}_i + \epsilon)\Big)$$
 
-### 4. Numerical Gradient Checking (The Calculus Proof)
-To check that the analytical derivatives are correct, we verify every layer using the finite-difference approximation:
+### 4. Numerical Gradient Checking
+A unit test checks the dense layer's backward pass by comparing its analytical weight gradients with the finite-difference approximation:
 $$f'(x) \approx \frac{f(x + h) - f(x - h)}{2h}, \quad \text{with } h = 10^{-5}$$
-The relative error between numerical and analytical gradients is verified to be under $10^{-7}$ in automated unit tests (`tests/test_math.py`).
+The test (`tests/test_math.py`) requires the two to agree within an absolute tolerance of $10^{-4}$. ReLU and Sigmoid are checked against hand-computed values, and the loss against its expected size and gradient sign.
 
 ---
 
