@@ -78,10 +78,15 @@ python run_demo.py
 
 ## 📊 Visual Results
 
-When running `python run_demo.py`, the network trains on the non-linear "Moons" dataset for 1,500 epochs:
-1. `results/before_training.png` — Random decision boundary at initialization.
-2. `results/after_training.png` — Learned non-linear decision boundary smoothly separating both classes.
-3. `results/loss_curve.png` — Training loss over epochs.
+`python run_demo.py` trains a 2 → 16 → 16 → 1 network on 300 points of the non-linear "Moons" dataset for 1,500 epochs. The plots below come from one run. The weights are not seeded, so the numbers change slightly between runs.
+
+| Before training | After training |
+|---|---|
+| ![Random decision boundary at initialization](results/before_training.png) | ![Learned non-linear decision boundary](results/after_training.png) |
+
+![Training loss over 1,500 epochs](results/loss_curve.png)
+
+In this run the loss fell from 0.73 to 0.07 and training accuracy rose from 52% to 98%. These are training-set numbers: the demo has no held-out test set.
 
 ---
 
